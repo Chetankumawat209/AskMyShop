@@ -41,7 +41,7 @@ Business and product information is stored in Supabase PostgreSQL.
 • Python
 • Streamlit
 • LangChain
-• Google Gemini
+• Groq model
 • Supabase
 • PostgreSQL
 • python-dotenv
@@ -54,7 +54,7 @@ Streamlit Customer Chat
 ↓
 LangChain
 ↓
-Google Gemini
+Groq
 ↓
 Business & Product Data
 ↓
@@ -102,7 +102,7 @@ pip install -r requirements.txt
 
 Create a .env file in the project folder:
 
-GOOGLE_API_KEY=your_google_api_key
+GROQ_API_KEY=your_groq_api_key
 SUPABASE_URL=your_supabase_url
 SUPABASE_KEY=your_supabase_key
 
