@@ -70,11 +70,13 @@ def build_chain(llm):
 _chain = None
 
 
-def _get_chain(api_key):
+def _get_chain():
     global _chain
+
     if _chain is None:
-        from langchain_google_genai import ChatGoogleGenerativeAI
-        _chain = build_chain(ChatGoogleGenerativeAI(model="gemini-2.5-flash",api_key=api_key, temperature=0))
+        from langchain_groq import ChatGroq
+        # from langchain_google_genai import ChatGoogleGenerativeAI
+        _chain = build_chain(ChatGroq(model="openai/gpt-oss-120b",temperature=0))
     return _chain
 
 
@@ -84,11 +86,11 @@ def to_messages(history):
             for m in (history or [])[-HISTORY_LIMIT:] if m.get("content")]
 
 
-def chatWithLLM(query, api_key,history=None):
+def chatWithLLM(query,history=None):
     """Returns reply text, or None -> the app must show nothing."""
  
     try:
-        return _get_chain(api_key).invoke({
+        return _get_chain().invoke({
             "data": llm_context(),            # fresh business + products from MySQL every message
             "history": to_messages(history),
             "question": query,

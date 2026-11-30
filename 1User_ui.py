@@ -23,58 +23,58 @@ for m in st.session_state.messages:
 # -----------------------------
 # Gemini API Key
 # -----------------------------
-api_key = st.text_input(
-    "Enter your Gemini API key",
-    type="password"
-)
-if not api_key:
-    st.warning("Please enter your Gemini API key first.")
+# api_key = st.text_input(
+#     "Enter your Gemini API key",
+#     type="password"
+# )
+# if not api_key:
+#     st.warning("Please enter your Gemini API key first.")
 
 # -----------------------------
 # Customer message
 # -----------------------------
-if api_key:
+# if api_key:
         
-    user_input = st.chat_input(
-        "Ask about products, price, stock ..."
-    )
+user_input = st.chat_input(
+    "Ask about products, price, stock ..."
+)
 
 
     # -----------------------------
     # Process message
     # -----------------------------
-    if user_input:
 
-        with st.chat_message("user"):
-            st.write(user_input)
+if user_input:
 
-        reply = chatWithLLM(
-            user_input,
-            api_key=api_key,
-            history=st.session_state.messages
-            
-        )
+    with st.chat_message("user"):
+        st.write(user_input)
 
-        if reply is None:
+    reply = chatWithLLM(
+        user_input,
+        history=st.session_state.messages
+        
+    )
 
-            # Not business-related → stay silent
-            if SHOW_HINT:
-                st.caption(
-                    "(dev) bot stayed silent: not a business message"
-                )
+    if reply is None:
 
-        else:
+        # Not business-related → stay silent
+        if SHOW_HINT:
+            st.caption(
+                "(dev) bot stayed silent: not a business message"
+            )
 
-            # Save conversation
-            st.session_state.messages.append({
-                "role": "user",
-                "content": user_input
-            })
+    else:
 
-            st.session_state.messages.append({
-                "role": "assistant",
-                "content": reply
-            })
+        # Save conversation
+        st.session_state.messages.append({
+            "role": "user",
+            "content": user_input
+        })
 
-            with st.chat_message("assistant"):
-                st.write(reply)
+        st.session_state.messages.append({
+            "role": "assistant",
+            "content": reply
+        })
+
+        with st.chat_message("assistant"):
+            st.write(reply)
