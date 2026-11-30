@@ -2,4 +2,4 @@ streamlit
 supabase
 langchain
 python-dotenv
-langchian-groq
+langchain-groq
